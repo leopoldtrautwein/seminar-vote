@@ -33,7 +33,7 @@ function fmt(x){return (x<-0.004?"−":x>0.004?"+":"±")+Math.abs(x).toFixed(2);
 function draw(){var h="";
   if(ST.ph==="bets"){h+='<div class="k">'+L("Two bets","Zwei Wetten")+'</div><h1>'+L("After this Master’s: which trader will you be in a real market?","Nach diesem Master: Welcher Trader bist du im echten Markt?")+'</h1><p class="m">'+L("T0 knows nothing · T9 knows almost everything","T0 weiß nichts · T9 weiß fast alles")+'</p><div class="grid">';
     for(var i=0;i<10;i++)h+='<button class="'+(me.a===i?"sel":"")+'" onclick="me.a='+i+';save();send(\'a\',{k:\'a\',v:'+i+'})">T'+i+'</button>';
-    h+='</div>'+stat("a")+'<h1 style="margin-top:26px">'+L("Everyone may now do what is best for them. Prices become …","Jeder darf jetzt tun, was für ihn am besten ist. Die Preise werden …")+'</h1>';
+    h+='</div>'+stat("a")+'<h1 style="margin-top:26px">'+L("Suppose everybody in the market gets better information — the same, for all. Prices become …","Angenommen, alle im Markt bekommen bessere Information – dieselbe, für alle. Die Preise werden …")+'</h1>';
     [L("… better","… besser"),L("… about the same","… etwa gleich gut"),L("… worse","… schlechter")].forEach(function(t,i){h+='<button class="opt '+(me.b===i?"sel":"")+'" onclick="me.b='+i+';save();send(\'b\',{k:\'b\',v:'+i+'})">'+t+'</button>';});
     h+=stat("b");}
   else if(ST.ph==="market"){h+='<div class="k">'+L("Seminar market","Seminarmarkt")+' · '+L("round","Runde")+' '+ST.r+(ST.n&&ST.r<=ST.n?' / '+ST.n:'')+'</div>';
