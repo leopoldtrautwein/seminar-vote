@@ -48,11 +48,14 @@ function draw(){var h="";
   else if(ST.ph==="min"){var mc=me.m[ST.r]||null;h+='<div class="k">'+L("Minority game","Minority Game")+' · '+L("round","Runde")+' '+ST.r+'</div><h1>'+L("Pick A or B. Whoever is in the minority wins.","A oder B. Wer in der Minderheit ist, gewinnt.")+'</h1>';
     if(ST.res){var w=ST.res.a===ST.res.b?null:(ST.res.a<ST.res.b?"A":"B");h+='<div class="card"><div class="big">A '+ST.res.a+' · B '+ST.res.b+'</div><p>'+(w===null?L("A tie — nobody wins.","Gleichstand – niemand gewinnt."):(mc?(mc===w?'<span class="ok">'+L("You were in the minority. You win.","Du warst in der Minderheit. Gewonnen.")+'</span>':'<span class="err">'+L("You went with the herd.","Du bist mit der Herde gelaufen.")+'</span>'):L("Minority: ","Minderheit: ")+w))+'</p></div>';}
     else{h+='<div class="grid" style="grid-template-columns:1fr 1fr">';["A","B"].forEach(function(k){h+='<button style="padding:34px 6px;font-size:34px" class="'+(mc===k?"sel":"")+'" onclick="me.m['+ST.r+']=\''+k+'\';save();send(\'m\',{k:\'m\',r:'+ST.r+',v:\''+k+'\'})">'+k+'</button>';});h+='</div>'+(mc?stat("m"):"");}}
+  else if(ST.ph==="poll"&&ST.poll){me.p=me.p||{};var pv=me.p[ST.poll.id];h+='<div class="k">'+L("Question","Frage")+'</div><h1>'+ST.poll.q+'</h1>';
+    ST.poll.o.forEach(function(t,i){h+='<button class="opt '+(pv===i?"sel":"")+'" onclick="me.p=me.p||{};me.p[\''+ST.poll.id+'\']='+i+';save();send(\'p\',{k:\'p\',p:\''+ST.poll.id+'\',v:'+i+'})">'+t+'</button>';});
+    h+=(pv!==undefined?stat("p"):"");}
   else{h+='<div class="k">'+L("Connected","Verbunden")+'</div><h1>'+L("Eyes on the screen. Your phone wakes up when it is your turn.","Blick nach vorn. Dein Handy meldet sich, wenn du dran bist.")+'</h1>';}
   $("app").innerHTML=h;$("anon").textContent=L("anonymous · no login","anonym · ohne Anmeldung");}
 function ctl(raw){try{var o=JSON.parse(raw);}catch(e){return;}if(!o||!o.ph||(o.t||0)<lastT||(o.t||0)>Date.now()+60000)return;lastT=o.t||0;
   if(o.sess&&me.sess!==o.sess){me.sess=o.sess;me.s={};me.m={};save();sent={};}
-  if(o.r!==ST.r||o.ph!==ST.ph){delete sent.s;delete sent.m;}ST=o;draw();}
+  if(o.r!==ST.r||o.ph!==ST.ph||(o.poll&&ST.poll&&o.poll.id!==ST.poll.id)){delete sent.s;delete sent.m;delete sent.p;}ST=o;draw();}
 function feed(line){try{var m=JSON.parse(line);if(m.event==="message")ctl(m.message);}catch(e){}}
 function catchUp(){return fetch(BASE+TOPIC+"c/json?poll=1&since=3h").then(function(r){return r.text();}).then(function(t){t.split("\n").forEach(function(l){if(l)feed(l);});}).catch(function(){});}
 function listen(){var es=new EventSource(BASE+TOPIC+"c/sse");es.onopen=function(){$("conn").textContent="● live";catchUp();};es.onmessage=function(e){feed(e.data);};es.onerror=function(){$("conn").textContent=L("○ reconnecting …","○ verbinde neu …");};}
